@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Our Friendship 💜</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #8c1c3a 0%, #55061f 50%, #240210 100%);
+      color: #ffffff;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      font-size: 2.3rem;
+      margin-bottom: 24px;
+      text-align: center;
+      text-shadow: 0 0 18px rgba(255, 45, 85, 0.8);
+      letter-spacing: 1px;
+    }
+
+    .envelope-container { width: 100%; max-width: 440px; cursor: pointer; perspective: 1000px; margin-bottom: 32px; }
+
+    .envelope {
+      position: relative;
+      width: 100%;
+      min-height: 230px;
+      background: linear-gradient(145deg, #b30024, #660014);
+      border: 2px solid #ff4d6d;
+      border-radius: 16px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.75), 0 0 20px rgba(255, 26, 71, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      transition: all 0.5s ease;
+      overflow: hidden;
+    }
+
+    .envelope:not(.open)::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 115px;
+      background: linear-gradient(180deg, #d90429, #800018);
+      clip-path: polygon(0 0, 50% 85%, 100% 0);
+      border-bottom: 2px solid #ff758f;
+      z-index: 2;
+    }
+
+    .seal {
+      position: relative;
+      z-index: 3;
+      background: #ffccd5;
+      color: #800018;
+      padding: 12px 24px;
+      border-radius: 50px;
+      font-weight: bold;
+      font-size: 1.05rem;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+      margin-top: 40px;
+      transition: transform 0.3s ease;
+    }
+    .envelope:not(.open):hover .seal { transform: scale(1.06); }
+
+    .envelope.open {
+      background: linear-gradient(160deg, #ffe5ec 0%, #ffb3c6 100%);
+      border-color: #ff8fa3;
+      cursor: default;
+      padding: 28px 24px;
+    }
+    .envelope.open .seal { display: none; }
+
+    .letter-content {
+      display: none;
+      color: #4a0012;
+      font-size: 1.05rem;
+      line-height: 1.7;
+      text-align: center;
+      animation: fadeIn 0.7s ease forwards;
+    }
+    .envelope.open .letter-content { display: block; }
+    .letter-content p { margin-bottom: 14px; }
+    .letter-content hr { border: 0; border-top: 1px dashed #d46a86; margin: 18px 0; }
+    .letter-content .last { font-weight: bold; font-size: 1.15rem; color: #a4133c; margin-bottom: 0; }
+
+    .close-hint { margin-top: 18px; font-size: 0.85rem; color: #800f2f; text-decoration: underline; cursor: pointer; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .timer-box {
+      background: rgba(15, 0, 4, 0.8);
+      border: 1px solid #ff4d6d;
+      border-radius: 16px;
+      padding: 18px 22px;
+      text-align: center;
+      max-width: 440px;
+      width: 100%;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+    }
+    .timer-title { font-size: 0.95rem; color: #ffb3c6; margin-bottom: 12px; letter-spacing: 0.5px; }
+    .timer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .time-unit { background: linear-gradient(180deg, #590012, #2b0008); border: 1px solid #a4133c; border-radius: 10px; padding: 10px 6px; }
+    .time-unit span { display: block; font-size: 1.4rem; font-weight: bold; color: #ffccd5; }
+    .time-unit label { font-size: 0.75rem; color: #ff8fa3; text-transform: uppercase; }
+
+    .song {
+      display: inline-block; margin-top: 26px; padding: 13px 22px; border-radius: 999px;
+      background: #ffccd5; color: #800018; text-decoration: none; font-weight: bold;
+      box-shadow: 0 6px 20px rgba(255, 42, 77, 0.45);
+    }
+
+
+
+    /* envelope colours */
+    .envelope { background: linear-gradient(145deg, #1f3a8a, #0b1437); border-color: #e8c468; box-shadow: 0 15px 35px rgba(0,0,0,.75), 0 0 20px rgba(232,196,104,.35); }
+    .envelope:not(.open)::before { background: linear-gradient(180deg, #2c4fb0, #152861); border-bottom-color: #f3d98b; }
+    .seal { background: #f3d98b; color: #0b1437; }
+    .envelope.open { background: linear-gradient(160deg, #fffaf0, #f5e6c4); border-color: #e8c468; }
+    .letter-content, .letter-content h2, .close-hint { color: #142257; }
+    .letter-content h2 { font-size: 1.4rem; margin-bottom: 14px; }
+
+    .love { position: relative; width: min(88%, 340px); margin: 40px auto 20px; padding: 26px 14px 18px; text-align: center;
+      background: linear-gradient(#fff5f8, #ffb3c6); color: #8c1c3a; border-radius: 18px; transform: rotate(-2deg);
+      box-shadow: 0 0 0 2px rgba(255,143,171,.6), 0 0 34px rgba(255,42,77,.55), 0 14px 36px rgba(0,0,0,.6); }
+    .love b { display: block; font: bold 1.9rem Georgia, serif; }
+    .love .big { font-size: 3.6rem; margin-bottom: 10px; animation: beat 1.6s infinite; }
+    .love i { position: absolute; font-style: normal; font-size: 1.6rem; animation: beat 1.6s infinite; }
+    @keyframes beat { 50% { transform: scale(1.2); } }
+    /* purple envelope */
+    .envelope { background: linear-gradient(145deg, #6a2fb0, #35115f); border-color: #c9a2ff; }
+    .envelope:not(.open)::before { background: linear-gradient(180deg, #8a4bd6, #4c1d86); border-bottom-color: #d8bcff; }
+    .seal { background: #ead9ff; color: #35115f; }
+    .envelope.open { background: linear-gradient(160deg, #f8f2ff, #e2ceff); border-color: #c9a2ff; }
+    .letter-content, .letter-content .last, .close-hint { color: #35115f; }
+  </style>
+</head>
+<body>
+
+  <h1>Meral ❤️🫂</h1>
+
+  <div class="envelope-container" onclick="openEnvelope()">
+    <div class="envelope" id="envelope">
+      <div class="seal">💌 Tap to Open</div>
+      <div class="letter-content">
+        <p class="last">Happy New Year mera</p>
+        <p dir="rtl" lang="ar">كل سنه وانتي طيبه يا قلبي ويارب تكون سنه حلوه عليكي وتحققي فيها كل الي تتمنيه وتبقي وسط كل حبايبك يا روحي كل سنه واحنا مع بعض يا مزه❤️🫂</p>
+        <div class="close-hint" onclick="closeEnvelope(event)">Close envelope</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="timer-box">
+    <div class="timer-title"><b>Our Friendship 💜</b><br>Since 31 / 12 / 2026</div>
+    <div class="timer-grid">
+      <div class="time-unit"><span id="days3">0</span><label>Days</label></div>
+      <div class="time-unit"><span id="hours3">0</span><label>Hours</label></div>
+      <div class="time-unit"><span id="minutes3">0</span><label>Mins</label></div>
+      <div class="time-unit"><span id="seconds3">0</span><label>Secs</label></div>
+    </div>
+  </div>
+
+
+  <script>
+    function openEnvelope() { document.getElementById('envelope').classList.add('open'); }
+    function closeEnvelope(event) { event.stopPropagation(); document.getElementById('envelope').classList.remove('open'); }
+    function updateThirdTimer() {
+      const d = Math.max(0, Math.floor((new Date() - new Date(2026, 11, 31)) / 1000));
+      [['days3', d / 86400], ['hours3', d % 86400 / 3600], ['minutes3', d % 3600 / 60], ['seconds3', d % 60]]
+        .forEach(([id, v]) => document.getElementById(id).textContent = Math.floor(v));
+    }
+    updateThirdTimer();
+    setInterval(updateThirdTimer, 1000);
+  </script>
+
+</body>
+</html>
